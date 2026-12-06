@@ -46,7 +46,6 @@ layout: default
     <h1 class="display is-medium" data-scroll-title>{{ page.title }}</h1>
     <p class="mono doc-meta">
       {%- if page.date %}<span>{{ t.updated | upcase }} : {{ page.date | date: "%d/%m/%Y" }}</span>{% endif -%}
-      {%- if site.github.repository_url %}<a href="{{ site.github.repository_url }}/edit/main/{{ page.path }}">{{ t.edit_on_github | upcase }} &#8599;</a>{% endif -%}
     </p>
     <div class="content prose">{{ content }}</div>
     <nav class="pager mono is-boxed" aria-label="{{ t.previous }} / {{ t.next }}">
