@@ -3,7 +3,7 @@ published: true
 title: "Images de référence (calques)"
 project: vibecad
 order: 5
-date: 2026-10-18
+date: 2026-10-18T12:31:18+02:00
 description: "Outil « Image » du secteur Esquisse : poser une photo ou un plan scanné sur un plan (ou une face plane), à la bonne taille, pour redessiner une pièce par-dessus dans une esquisse"
 ---
 
@@ -38,12 +38,19 @@ utilisée ni par les calculs, ni par les exports. Son fichier est enregistré da
 
 ## Calcul
 
-- Redressement : homographie (transformation
+- Redressement (`src/app/images.ts`, `src/math/homography.ts`) : homographie (transformation
   projective) qui envoie le rectangle de l'image redressée sur les 4 coins cliqués ; chaque pixel
   de l'image redressée (1 600 px de large au plus) va chercher sa couleur dans l'image d'origine
-  (calculé une fois par réglage et mis en cache).
+  (`src/ui/image-cache.ts`, calculé une fois par réglage et mis en cache).
 - Mise à l'échelle : distance des deux points sur l'image affichée (en mm, avec la largeur
   actuelle) → nouvelle largeur = largeur × distance réelle / distance mesurée.
 - Le support (plan, face) est retrouvé comme celui d'une esquisse (`resolveSupportFrame`).
 
+## Validation
+
+`tests/unit/homography.test.ts` (coins envoyés sur le rectangle, droites conservées, cas
+dégénéré ; taille, échelle par deux points, rotation, miroir, redressement d'un rectangle A4),
+`tests/unit/image-format.test.ts` (format relu à l'identique, conforme au schéma),
+`tests/e2e/reference-image.spec.ts` (import d'un PNG, mise à l'échelle et redressement à la
+souris, image visible pendant une esquisse sur son plan).
 {% endraw %}

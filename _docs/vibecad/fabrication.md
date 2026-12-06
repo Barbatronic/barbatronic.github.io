@@ -3,7 +3,7 @@ published: true
 title: "Fabrication"
 project: vibecad
 order: 7
-date: 2026-10-21
+date: 2026-11-17T08:12:00+01:00
 description: "L'onglet Fabrication (à côté de Pièces et Assemblage) prépare les fichiers pour fabriquer ce qui a été conçu."
 ---
 
@@ -13,6 +13,26 @@ description: "L'onglet Fabrication (à côté de Pièces et Assemblage) prépare
 L'onglet **Fabrication** (à côté de Pièces et Assemblage) prépare les fichiers pour fabriquer ce
 qui a été conçu. Les réglages sont enregistrés dans le projet (champ `fabrication` du fichier
 `.vibecad`) et entrent dans Annuler / Rétablir.
+
+## Matières
+
+Premier sous-onglet de l'atelier : **comment chaque pièce est fabriquée** (voir
+[conception-matieres.md](https://github.com/Barbatronic/VibeCAD/blob/main/docs/conception-matieres.md)).
+
+- À gauche, chaque pièce et sa **fiche matière** (« PLA blanc », « Acrylique transparent 3 mm »…),
+  choisie parmi les matières du projet, **Mon catalogue** ou le **Catalogue VibeCAD**. Une fiche
+  choisie dans un catalogue est copiée dans le projet. Sous la pièce : procédé, matière de base,
+  épaisseur et masse estimée. Sans fiche, la pièce est comptée en PLA.
+- À droite, les **matières du projet** : un clic ouvre la fiche (nom, couleur, procédé, matière
+  de base, transparence, épaisseur de plaque). Chaque changement s'annule ; les pièces qui
+  utilisent la fiche suivent (couleur, masse). « Garder dans mon catalogue » la rend disponible
+  dans les autres projets de l'appareil ; **Importer… / Exporter…** passent le catalogue d'un
+  appareil à l'autre (fichier JSON).
+- La fiche donne la **masse** (Propriétés, barre d'état), le **matériau proposé en simulation**
+  et la **couleur réelle** de la pièce. L'atelier Fabrication montre toujours les matières
+  réelles ; ailleurs, menu Affichage › Couleurs des pièces › **Matières réelles** (retenu sur
+  l'appareil).
+- Le panneau Propriétés de l'atelier Pièces affiche la fiche et renvoie ici pour la changer.
 
 ## Impression 3D (3MF)
 
@@ -56,7 +76,7 @@ qui a été conçu. Les réglages sont enregistrés dans le projet (champ `fabri
   moitié de l'espacement, est tracée sur une grille (environ 400 cases sur le grand côté de la
   plaque) pour 4 orientations ; des plus grandes aux plus petites, elle est posée là où son haut
   reste le plus bas, puis le plus à gauche, sur la première plaque où elle tient. Une petite pièce
-  peut se loger dans le trou d'une grande.
+  peut se loger dans le trou d'une grande (`src/app/nesting.ts`).
 - **Plaques en grand…** : la plaque à la taille de la fenêtre. Glisser une pièce la déplace ;
   **R** la tourne d'un quart de tour (Maj + R dans l'autre sens), l'angle se règle aussi au degré
   près ; les flèches la décalent de 1 mm (Maj : 10 mm) ; « Plaque » l'envoie sur une autre plaque
@@ -78,16 +98,36 @@ qui a été conçu. Les réglages sont enregistrés dans le projet (champ `fabri
 
 ## Documents (PDF, SVG, CSV)
 
-- **Mise en plan cotée** : pour la pièce choisie (dans la liste ou d'un clic dans la vue 3D), vue
-  de face, vue de dessus (en dessous) et vue de gauche (à droite), en projection européenne, sur
-  une page A4 paysage. Arêtes vues en traits continus, arêtes cachées en traits interrompus,
-  contours apparents des faces courbes (cylindres, révolutions). Les traits vus et cachés sont
-  calculés exactement sur la forme (algorithme HLR d'Open CASCADE, dans le worker) : un trou vu
-  de dessus est un vrai cercle. Pendant ce calcul, l'aperçu montre aussitôt des traits déduits du
-  maillage, puis se met à jour ; les fichiers exportés attendent toujours la version exacte. Cotes d'encombrement (largeur et
-  hauteur sur la vue de face, profondeur sur la vue de dessus), liste des diamètres (Ø) et rayons
-  (R), cartouche (nom de la pièce, du projet, échelle normalisée : 10:1 … 1:100). Aperçu dans le
-  panneau de droite ; export PDF (une page par pièce) ou SVG (la pièce affichée).
+- **Mise en plan cotée** : pour la pièce choisie dans la liste, vue de face, vue de dessus (en
+  dessous) et vue de gauche (à droite), en projection européenne, sur une feuille A4 ou A3
+  paysage. La feuille s'affiche en grand à la place de la vue 3D (molette : zoom ; glisser le
+  fond : déplacer). Arêtes vues en traits continus, arêtes cachées en traits interrompus, contours
+  apparents des faces courbes. Les traits vus et cachés sont calculés exactement sur la forme
+  (algorithme HLR d'Open CASCADE, dans le worker) ; pendant ce calcul, la feuille montre des
+  traits déduits du maillage, puis se met à jour ; les fichiers exportés attendent toujours la
+  version exacte.
+  - **Vues** : chaque vue se déplace en la faisant glisser. La vue de face entraîne les deux
+    autres ; la vue de dessus ne glisse que de haut en bas, la vue de gauche que de gauche à
+    droite (elles restent alignées).
+  - **Cotes** : au départ, les trois cotes d'encombrement. **Cote** : deux clics sur des points de
+    la pièce (sommets, centres de cercles) dans une même vue, puis un clic pour la poser :
+    au-dessus ou en dessous des points elle mesure à l'horizontale, à côté à la verticale,
+    ailleurs dans leur alignement. **Ø / R** : un clic sur un cercle (diamètre) ou un arc (rayon)
+    vu de face. Une cote se déplace en la faisant glisser et se supprime avec Suppr. Échap quitte
+    l'outil.
+  - **Cote détachée** : si la pièce change et qu'un point coté n'existe plus, la cote passe en
+    rouge pointillé ; elle n'est pas exportée tant qu'elle n'est pas refaite ou supprimée. Les
+    cotes d'encombrement suivent toujours la pièce.
+  - **Feuille et échelle** : A4 ou A3 ; échelle automatique (la plus grande échelle normalisée qui
+    tient, 10:1 … 1:100) ou imposée. **Automatique** revient aux vues, à l'échelle et aux cotes
+    d'origine.
+  - **Cartouche** (panneau de droite) : titre (par défaut le nom de la pièce), numéro de plan,
+    matière (par défaut celle de la fiche de la pièce), dessinateur, date, remarque ; s'y ajoutent
+    le projet, l'échelle et la feuille. Liste des diamètres (Ø) et rayons (R) au-dessus.
+  - **Export** : PDF (une page par pièce), SVG ou DXF de la pièce affichée. Le DXF (R12, en mm)
+    range les traits par calque : `CONTOUR`, `CACHE` (traits interrompus), `COTE`, `TEXTE`.
+  - Les retouches sont enregistrées dans le projet (`fabrication.drawings`, voir
+    [format-natif.md](https://github.com/Barbatronic/VibeCAD/blob/main/docs/format-natif.md)) et annulables.
 - **Gabarit 1:1** (PDF) : le contour d'une face plate de chaque pièce (celle choisie pour la
   découpe laser, sinon la plus grande, de préférence celle du dessus), à taille réelle, centré sur
   une page A4 (ou A3 si besoin), avec un trait de contrôle de 50 mm : imprimer en « taille
