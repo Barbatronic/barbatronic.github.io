@@ -13,6 +13,9 @@ next_step: "Tout brancher et vérifier que les quatre serveurs et le switch fonc
 {% assign base = '/assets/img/projets/mini-rack-homelab' %}
 {% assign img = '/assets/img/projets/mini-rack-homelab/2026-12-06-assemblage-premieres-pieces-et-cablage' %}
 
+![Le mini-rack assemblé : switch et passe-câble en haut, quatre ProDesk, façade rouge ajourée en bas, poignées rouges sur le dessus]({{ img | append: '/rack-assemble.jpg' | relative_url }})
+*Le rack à la fin de la soirée.*
+
 ## Objectif
 
 Passer du modèle VibeCAD à un vrai rack : couper et assembler le cadre, imprimer les pièces, monter les façades et ranger les alimentations. Le pourquoi du projet est dans l'article [Mon homelab (enfin) dans un mini-rack 10 pouces]({% post_url 2026-12-06-mon-homelab-enfin-dans-un-mini-rack-10-pouces %}), les cotes dans la doc [Le rack 10 pouces en profilé 2020](/projets/mini-rack-homelab/rack-10-pouces/).
