@@ -4,7 +4,7 @@ title: "Mini-rack homelab"
 code: P-40
 description: "Mon homelab dans un mini-rack 10 pouces fait maison : profilé 2020, façades imprimées en 3D et mini-PC sous Linux."
 status: en-cours
-updated: 2026-12-07   # dernière activité : ordre de /projets/
+updated: 2026-12-06   # dernière activité : ordre de /projets/
 tags: [homelab, impression-3d, open-source]
 stack: [Profilé 2020, Impression 3D, VibeCAD, Ubuntu Server, Docker, ZFS, Home Assistant]
 featured: false

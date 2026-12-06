@@ -3,7 +3,7 @@ published: true
 title: "Le rack 10 pouces en profilé 2020"
 project: mini-rack-homelab
 order: 1
-date: 2026-12-07 08:00:00 +0100
+date: 2026-12-06 19:00:00 +0100
 description: "Cotes du cadre 10U, fixation des équipements dans la rainure du profilé, cales imprimées et façades générées."
 ---
 

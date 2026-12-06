@@ -3,7 +3,7 @@ published: true
 title: "Équipements et supports"
 project: mini-rack-homelab
 order: 2
-date: 2026-12-07 08:00:00 +0100
+date: 2026-12-06 19:00:00 +0100
 description: "Cotes d'intégration du HP ProDesk 405 G4 Mini et du switch Netgear GS308E, et la façade 1U du switch."
 ---
 

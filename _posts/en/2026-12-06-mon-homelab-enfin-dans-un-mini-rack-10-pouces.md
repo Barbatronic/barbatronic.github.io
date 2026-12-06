@@ -1,7 +1,7 @@
 ---
 published: true
 title: "My homelab (finally) in a 10-inch mini rack"
-date: 2026-12-07 08:00:00 +0100
+date: 2026-12-06 19:00:00 +0100
 description: "An idea on my mind since the summer, six mini PCs saved from the skip and a NAS that died at the same time: my homelab is taking shape, in a 10-inch rack made of 2020 extrusion."
 tags: [homelab, 3d-printing, self-hosting]
 project: mini-rack-homelab

@@ -4,7 +4,7 @@ title: "Mini-rack homelab"
 code: P-40
 description: "My homelab in a home-made 10-inch mini rack: 2020 aluminium extrusion, 3D printed panels and mini PCs running Linux."
 status: en-cours
-updated: 2026-12-07   # dernière activité : ordre de /projets/
+updated: 2026-12-06   # dernière activité : ordre de /projets/
 tags: [homelab, impression-3d, open-source]
 stack: [2020 extrusion, 3D printing, VibeCAD, Ubuntu Server, Docker, ZFS, Home Assistant]
 featured: false
