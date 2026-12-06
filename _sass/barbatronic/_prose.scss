@@ -123,6 +123,43 @@
 }
 .with-aside > .content.prose > .embed-html, .with-toc > .content.prose > .embed-html { max-width: none; }
 
+// Schéma SVG en ligne : <figure class="schema"><svg viewBox="…">…</svg><figcaption>…</figcaption></figure>.
+// Style dessin technique : trait noir, texte mono, aplats noirs pour les titres, pointillés = prévu.
+// Sur mobile, le schéma garde une largeur lisible et défile horizontalement.
+.content .schema {
+  margin: 0 0 1.5em; border: var(--rule); background: var(--paper); overflow-x: auto;
+  svg { display: block; width: 100%; min-width: 640px; height: auto; padding: 16px; }
+  figcaption { padding: 10px 14px; border-top: var(--rule); font-family: var(--font-mono); font-size: 12px; font-style: normal; text-align: left; line-height: 1.4; color: var(--muted); }
+  .b { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+  .b-ink { fill: var(--ink); stroke: var(--ink); stroke-width: 2; }
+  .b-soft { fill: #f2f2f2; stroke: var(--ink); stroke-width: 2; }
+  .b-dash { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 6 4; }
+  .w { fill: none; stroke: var(--ink); stroke-width: 2; }
+  .w-dash { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 6 4; }
+  .arrow { fill: var(--ink); }
+  text { font-family: var(--font-mono); font-size: 12px; fill: var(--ink); }
+  .t-b { font-weight: 700; }
+  .t-h { font-family: var(--font-display); font-size: 19px; font-weight: 700; letter-spacing: 0.02em; }
+  .t-s { font-size: 11px; }
+  .t-m { fill: var(--muted); }
+  .t-i { fill: var(--paper); }
+}
+.with-aside > .content.prose > .schema, .with-toc > .content.prose > .schema { max-width: none; }
+
+// Deux éléments côte à côte, même hauteur : photo + photo, ou photo + schéma.
+// <div class="duo"><figure><img><figcaption>…</figcaption></figure><figure>…</figure></div>
+// Une seule colonne sur mobile.
+.content .duo {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 1.5em; align-items: start;
+  @media (max-width: 640px) { grid-template-columns: 1fr; }
+  > figure { margin: 0; }
+  > figure > img { display: block; width: 100%; height: 320px; object-fit: cover; }
+  > figure > figcaption { margin-top: 6px; font-family: var(--font-mono); font-size: 13px; font-style: normal; text-align: left; line-height: 1.4; color: var(--muted); }
+  // Schéma : <figure><div class="schema"><svg>…</svg></div><figcaption>…</figcaption></figure>
+  > figure > .schema { margin: 0; overflow: visible; }
+  > figure > .schema svg { min-width: 0; height: 316px; padding: 12px; }
+}
+
 // Visionneuse d'images (main.js, bloc 6) : <dialog class="lightbox"> créé par le script.
 // Fond noir, image entière centrée, légende en mono, boutons carrés au trait.
 .lightbox {
