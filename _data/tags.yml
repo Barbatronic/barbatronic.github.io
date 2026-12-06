@@ -11,3 +11,4 @@ open-source: { fr: Open source, en: Open source }
 karibous: { fr: Karibous, en: Karibous }
 competition: { fr: "Compétition", en: Competition }
 logiciel: { fr: Logiciel, en: Software }
+homelab: { fr: Homelab, en: Homelab }
