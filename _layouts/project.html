@@ -36,7 +36,12 @@ layout: default
     <div><span>{{ t.status | upcase }}</span><b>{{ t.statuses[page.status] | default: page.status | upcase }}</b></div>
     <div><span>{{ t.tags | upcase }}</span><span>{% for tg in page.tags %}#{{ tg }} {% endfor %}</span></div>
     {%- if page.stack %}<div><span>STACK</span><span>{{ page.stack | join: ", " }}</span></div>{% endif %}
-    <div><span>{{ t.content | upcase }}</span><span>{{ docs | size }} DOC &middot; {{ logs | size }} LOG &middot; {{ posts | size }} ART</span></div>
+    {%- comment -%} Par type d'écrit : nombre (lien vers sa colonne en bas de page) et dernière entrée (titre, date). {%- endcomment -%}
+    {%- assign _last_doc = docs | sort: "date" | last -%}
+    {%- assign _last_post = posts | sort: "date" | last -%}
+    {%- include project-latest.html anchor="documentation" label=t.documentation items=docs last=_last_doc -%}
+    {%- include project-latest.html anchor="logs" label=t.logbook items=logs last=logs.first -%}
+    {%- include project-latest.html anchor="articles" label=t.articles items=posts last=_last_post -%}
     {%- if page.results and page.results.size > 0 %}
     <div class="meta-results"><span>{{ t.results | upcase }}</span>
       <ul>{% for r in page.results %}<li><span>{{ r.event }}</span><b>{{ r.result }}</b></li>{% endfor %}</ul>
@@ -68,7 +73,7 @@ layout: default
 {%- endif %}
 
 <section class="three-cols">
-  <div class="col">
+  <div class="col" id="documentation">
     {%- include section-title.html num="A" title=t.documentation level="h2" -%}
     {%- for d in docs -%}
     <a class="list-row" href="{{ d.url | relative_url }}">
@@ -77,7 +82,7 @@ layout: default
     </a>
     {%- else -%}<p class="mono muted">{{ t.nothing_yet }}</p>{%- endfor -%}
   </div>
-  <div class="col">
+  <div class="col" id="logs">
     {%- include section-title.html num="B" title=t.logbook level="h2" -%}
     {%- for l in logs -%}
     {%- include log-number.html item=l -%}
@@ -87,7 +92,7 @@ layout: default
     </a>
     {%- else -%}<p class="mono muted">{{ t.nothing_yet }}</p>{%- endfor -%}
   </div>
-  <div class="col">
+  <div class="col" id="articles">
     {%- include section-title.html num="C" title=t.articles level="h2" -%}
     {%- for a in posts -%}
     <a class="list-row" href="{{ a.url | relative_url }}">

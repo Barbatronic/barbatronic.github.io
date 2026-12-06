@@ -1,0 +1,13 @@
+{%- comment -%}
+  Bandeau de fiche projet : une famille d'écrits (docs, logs, articles).
+  Paramètres : anchor (id de la colonne), label, items, last (dernière entrée).
+{%- endcomment -%}
+<div class="meta-latest{% if include.items.size == 0 %} is-empty{% endif %}">
+  <a class="meta-latest-head" href="#{{ include.anchor }}"><span>{{ include.label | upcase }}</span><b>{{ include.items | size }}{% if include.items.size > 0 %} &darr;{% endif %}</b></a>
+  {%- if include.last %}
+  <a class="meta-latest-item" href="{{ include.last.url | relative_url }}">
+    <span class="meta-latest-title">{{ include.last.title }}</span>
+    <span class="meta-latest-date">{{ include.last.date | date: "%d/%m/%Y" }}</span>
+  </a>
+  {%- endif %}
+</div>
