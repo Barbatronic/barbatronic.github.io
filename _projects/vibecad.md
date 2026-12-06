@@ -14,7 +14,7 @@ image: "/assets/img/projets/vibecad/simulation-bras.jpg"
 image_caption: "Simulation d'un bras en acier : 4 kg au bout, la pièce tient"
 links:
   - { label: "Ouvrir VibeCAD", url: "https://barbatronic.fr/VibeCAD/" }
-  - { label: "Documentation", url: "https://github.com/Barbatronic/VibeCAD/tree/main/docs" }
+  - { label: "Docs GitHub", url: "https://github.com/Barbatronic/VibeCAD/tree/main/docs" }
 ---
 
 **VibeCAD** est un logiciel de **CAO 3D paramétrique** qui tourne entièrement dans le navigateur. Il sert à apprendre les vraies bases de la conception mécanique : choisir un plan, dessiner une esquisse cotée, créer un volume, retirer de la matière, revenir modifier une étape antérieure. L'interface est en français, sérieuse mais rassurante.
