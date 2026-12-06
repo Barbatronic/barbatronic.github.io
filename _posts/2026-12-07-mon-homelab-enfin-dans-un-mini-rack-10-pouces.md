@@ -48,10 +48,9 @@ Pour le stockage, pas de nouveau NAS du commerce : un boîtier USB deux baies br
 
 ## Pourquoi un rack 10 pouces
 
-Quatre mini-PC, un switch, des alimentations et des câbles, posés sur une étagère, ça devient vite un nid de fils.
+Quatre mini-PC, un switch, des alimentations et des câbles, posés sur une étagère, ça devient vite un nid de fils. Le rack 10 pouces est le bon format pour ce genre de matériel : 254 mm de large, assez pour un mini-PC ou un petit switch par unité, assez petit pour tenir sur un meuble.
 
 <div class="duo"><figure><img src="{{ '/assets/img/projets/mini-rack-homelab/cables-avant.jpg' | relative_url }}" alt="Blocs d'alimentation, câbles réseau et multiprises emmêlés sur l'établi" loading="lazy"><figcaption>Chez moi, avant le rack</figcaption></figure><figure><img src="{{ '/assets/img/projets/mini-rack-homelab/rack-alban-petit.jpg' | relative_url }}" alt="Rack 10 pouces d'Alban Petit, terminé, vu de côté avec ses panneaux transparents" loading="lazy"><figcaption>Le rack d'Alban, rangé. Photo : <a href="https://albanpetit.com/fr/post/rack-10inch/">Alban Petit</a></figcaption></figure></div>
- Le rack 10 pouces est le bon format pour ce genre de matériel : 254 mm de large, assez pour un mini-PC ou un petit switch par unité, assez petit pour tenir sur un meuble.
 
 L'idée vient de mon collègue et ami Alban Petit, qui a fabriqué le sien en profilé 2020 et l'a [documenté sur son site](https://albanpetit.com/fr/post/rack-10inch/), avec ses fichiers sur [GitHub](https://github.com/albanpetit/homelab). Je m'en suis largement inspiré. J'ai repris les mêmes dimensions de cadre, pour qu'on puisse s'échanger nos pièces, et ses fichiers pour les supports de la multiprise. Pour le reste, je me suis adapté au matériel que j'avais sous la main.
 
