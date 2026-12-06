@@ -74,7 +74,7 @@ The four servers are running, monitored and gathered in a dashboard. The frame i
 
 <div class="gallery">
   <figure><img src="{{ '/assets/img/projets/mini-rack-homelab/coupe-profiles.jpg' | relative_url }}" alt="2020 extrusion on a mitre saw" loading="lazy"><figcaption>Cutting the extrusions</figcaption></figure>
-  <figure><img src="{{ '/assets/img/projets/mini-rack-homelab/cadre-pieds.jpg' | relative_url }}" alt="Extrusion frame upside down, printed feet at the corners" loading="lazy"><figcaption>The frame on its feet</figcaption></figure>
+  <figure><img src="{{ '/assets/img/projets/mini-rack-homelab/cadre-pieds.jpg' | relative_url }}" alt="Extrusion frame upside down, printed feet at the corners" loading="lazy"><figcaption>The frame upside down, feet up</figcaption></figure>
   <figure><img src="{{ '/assets/img/projets/mini-rack-homelab/cadre-poignees.jpg' | relative_url }}" alt="Red printed handle on top of the frame" loading="lazy"><figcaption>The handles</figcaption></figure>
 </div>
 

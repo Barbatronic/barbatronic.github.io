@@ -56,7 +56,7 @@ Il me reste à mettre le stockage en service, à récupérer ce qui reste sur le
 
 <div class="gallery">
   <figure><img src="{{ '/assets/img/projets/mini-rack-homelab/coupe-profiles.jpg' | relative_url }}" alt="Profilé 2020 sur une scie à onglet" loading="lazy"><figcaption>Coupe des profilés</figcaption></figure>
-  <figure><img src="{{ '/assets/img/projets/mini-rack-homelab/cadre-pieds.jpg' | relative_url }}" alt="Cadre en profilé retourné, pieds imprimés aux coins" loading="lazy"><figcaption>Le cadre sur ses pieds</figcaption></figure>
+  <figure><img src="{{ '/assets/img/projets/mini-rack-homelab/cadre-pieds.jpg' | relative_url }}" alt="Cadre en profilé retourné, pieds imprimés aux coins" loading="lazy"><figcaption>Le cadre retourné, pieds vers le haut</figcaption></figure>
   <figure><img src="{{ '/assets/img/projets/mini-rack-homelab/cadre-poignees.jpg' | relative_url }}" alt="Poignée rouge imprimée sur le haut du cadre" loading="lazy"><figcaption>Les poignées</figcaption></figure>
 </div>
 

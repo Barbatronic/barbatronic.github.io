@@ -56,7 +56,7 @@ Trois mini-PC HP ProDesk 405 G4 sous Ubuntu Server, un quatrième sous Home Assi
 ## Avancement
 
 <div class="gallery">
-  <figure><img src="{{ '/assets/img/projets/mini-rack-homelab/cadre-pieds.jpg' | relative_url }}" alt="Cadre en profilé 2020 retourné, pieds imprimés aux coins" loading="lazy"><figcaption>Le cadre assemblé, sur ses pieds</figcaption></figure>
+  <figure><img src="{{ '/assets/img/projets/mini-rack-homelab/cadre-pieds.jpg' | relative_url }}" alt="Cadre en profilé 2020 retourné, pieds imprimés aux coins" loading="lazy"><figcaption>Le cadre assemblé, retourné pieds vers le haut</figcaption></figure>
   <figure><img src="{{ '/assets/img/projets/mini-rack-homelab/cadre-poignees.jpg' | relative_url }}" alt="Poignée rouge imprimée sur le haut du cadre" loading="lazy"><figcaption>Une des deux poignées</figcaption></figure>
 </div>
 

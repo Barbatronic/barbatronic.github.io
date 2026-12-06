@@ -56,7 +56,7 @@ Three HP ProDesk 405 G4 mini PCs running Ubuntu Server, a fourth running Home As
 ## Progress
 
 <div class="gallery">
-  <figure><img src="{{ '/assets/img/projets/mini-rack-homelab/cadre-pieds.jpg' | relative_url }}" alt="2020 extrusion frame upside down, printed feet at the corners" loading="lazy"><figcaption>The assembled frame, on its feet</figcaption></figure>
+  <figure><img src="{{ '/assets/img/projets/mini-rack-homelab/cadre-pieds.jpg' | relative_url }}" alt="2020 extrusion frame upside down, printed feet at the corners" loading="lazy"><figcaption>The assembled frame, upside down with its feet up</figcaption></figure>
   <figure><img src="{{ '/assets/img/projets/mini-rack-homelab/cadre-poignees.jpg' | relative_url }}" alt="Red printed handle on top of the frame" loading="lazy"><figcaption>One of the two handles</figcaption></figure>
 </div>
 
