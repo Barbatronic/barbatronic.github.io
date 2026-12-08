@@ -4,7 +4,7 @@ title: "Mini-rack homelab"
 code: P-40
 description: "Mon homelab dans un mini-rack 10 pouces fait maison : profilé 2020, façades imprimées en 3D et mini-PC sous Linux."
 status: en-cours
-updated: 2026-12-06   # dernière activité : ordre de /projets/
+updated: 2026-12-08   # dernière activité : ordre de /projets/
 tags: [homelab, impression-3d, open-source]
 stack: [Profilé 2020, Impression 3D, VibeCAD, Ubuntu Server, Docker, ZFS, Home Assistant]
 featured: false
@@ -63,4 +63,5 @@ Trois mini-PC HP ProDesk 405 G4 sous Ubuntu Server, un quatrième sous Home Assi
 - Cadre : coupé et assemblé (10U, 310 mm de profondeur), avec pieds, plaques d'angle et poignées imprimés.
 - Façades : générateur paramétrique prêt, façade du switch dessinée et vérifiée.
 - Serveurs : les quatre machines sont installées et supervisées.
-- Stockage : boîtier USB 2 baies et premier disque de 8 To en cours de mise en service.
+- Stockage : boîtier USB 2 baies installé en haut du rack, premier disque de 8 To en cours de remplissage avec les photos récupérées de l'ancien NAS.
+- Ventilation : plaque pour deux ventilateurs Arctic de 80 mm imprimée, à fixer à l'arrière.

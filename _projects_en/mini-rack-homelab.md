@@ -4,7 +4,7 @@ title: "Mini-rack homelab"
 code: P-40
 description: "My homelab in a home-made 10-inch mini rack: 2020 aluminium extrusion, 3D printed panels and mini PCs running Linux."
 status: en-cours
-updated: 2026-12-06   # dernière activité : ordre de /projets/
+updated: 2026-12-08   # dernière activité : ordre de /projets/
 tags: [homelab, impression-3d, open-source]
 stack: [2020 extrusion, 3D printing, VibeCAD, Ubuntu Server, Docker, ZFS, Home Assistant]
 featured: false
@@ -63,4 +63,5 @@ Three HP ProDesk 405 G4 mini PCs running Ubuntu Server, a fourth running Home As
 - Frame: cut and assembled (10U, 310 mm deep), with printed feet, corner plates and handles.
 - Panels: parametric generator ready, switch panel designed and checked.
 - Servers: all four machines installed and monitored.
-- Storage: 2-bay USB enclosure and first 8 TB drive being commissioned.
+- Storage: 2-bay USB enclosure mounted at the top of the rack, first 8 TB drive being filled with the photos recovered from the old NAS.
+- Cooling: plate for two 80 mm Arctic fans printed, to be fixed at the back.
