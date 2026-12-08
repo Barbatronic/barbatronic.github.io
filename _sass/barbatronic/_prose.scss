@@ -53,6 +53,11 @@
     figure { margin: 0; text-align: left; }
     img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
     figcaption { margin-top: 6px; font-style: normal; font-family: var(--font-mono); font-size: 13px; line-height: 1.4; color: var(--muted); }
+    // Variante pour des photos en paysage : colonnes plus larges, image entière sans recadrage.
+    &.is-landscape {
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      img { aspect-ratio: auto; height: auto; }
+    }
   }
 
   // Guide pas à pas : <ol class="steps"><li><div class="step-text"><h3>…</h3><p>…</p></div>
