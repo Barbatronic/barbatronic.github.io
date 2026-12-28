@@ -35,6 +35,7 @@ _data/
   social.yml           liens réseaux
   contact.yml          e-mail public (vide = pas de lien)
   stack.yml            grille Stack de la page À propos, reliée au champ `stack` des projets
+  apps.yml             applications et jeux en ligne (pages /applications/ et /jeux/)
   atelier.yml          machines de la grille Atelier (page À propos)
 _layouts/              un layout par type de page (voir ci-dessous)
 _includes/             composants ; i18n/ = logique de langue
@@ -44,7 +45,7 @@ _logs/ _logs_en/           logs, un dossier par projet
 _docs/ _docs_en/           documentation, un dossier par projet
 _posts/ _posts/en/         articles de blog
 _sims/                 sources des simulateurs 3D (non publiées)
-index.html, projets/, blog/, logs/, a-propos.md    pages FR
+index.html, projets/, applications/, jeux/, blog/, logs/, a-propos.md    pages FR
 en/                                                 pages EN
 assets/                css, js, images
 ```

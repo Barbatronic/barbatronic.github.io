@@ -1,0 +1,21 @@
+---
+layout: default
+---
+{%- comment -%}
+  Accès direct aux applications ou aux jeux en ligne (données : _data/apps.yml).
+  Front matter attendu :
+    kind   app | game
+    intro  phrase à côté du titre
+  L'image et le bouton ouvrent l'application ; la fiche projet et le code restent secondaires.
+{%- endcomment -%}
+{%- include i18n/init.html -%}
+{%- assign apps = site.data.apps | where: "kind", page.kind -%}
+<section class="page-head">
+  <div class="page-head-row">
+    <h1 class="display" data-scroll-title>{{ page.title }}</h1>
+    <p class="launch-intro">{{ page.intro }}</p>
+  </div>
+</section>
+<section class="block launch-list">
+  {%- for a in apps -%}{%- include launch-card.html a=a -%}{%- endfor -%}
+</section>

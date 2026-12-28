@@ -15,7 +15,7 @@ layout: default
 {%- include i18n/items.html type="docs" project=page.slug -%}{%- assign docs = items | sort: "order" -%}
 {%- include i18n/items.html type="logs" project=page.slug -%}{%- assign logs = items | sort: "date" | reverse -%}
 {%- include i18n/items.html type="posts" -%}{%- assign posts = items | where: "project", page.slug -%}
-{%- assign projects_url = t.nav[0].url -%}
+{%- assign projects_url = nav_projects.url -%}
 
 {%- comment -%} Photo de couverture sous le titre, colonne de gauche, format 16:9 ; le bandeau de droite
      occupe toute la hauteur de l'en-tête. {%- endcomment -%}

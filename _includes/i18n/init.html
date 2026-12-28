@@ -6,9 +6,13 @@
     other_lang  l'autre langue (le site en gère deux)
     t_other     libellés de l'autre langue
     sfx         suffixe de collection : "" pour la langue par défaut, "_en" sinon
+    nav_projects, nav_blog, nav_about   entrées du menu (label, url), cherchées par clé
 {%- endcomment -%}
 {%- assign lang = page.lang | default: site.default_lang -%}
 {%- assign t = site.data.i18n[lang] -%}
 {%- if lang == site.default_lang -%}{%- assign sfx = "" -%}{%- else -%}{%- assign sfx = "_" | append: lang -%}{%- endif -%}
 {%- for l in site.languages -%}{%- if l != lang -%}{%- assign other_lang = l -%}{%- endif -%}{%- endfor -%}
 {%- assign t_other = site.data.i18n[other_lang] -%}
+{%- assign nav_projects = t.nav | where: "key", "projects" | first -%}
+{%- assign nav_blog = t.nav | where: "key", "blog" | first -%}
+{%- assign nav_about = t.nav | where: "key", "about" | first -%}

@@ -7,7 +7,7 @@
   Sortie : <div class="stack-grid">, une tuile par catégorie.
 {%- endcomment -%}
 {%- include i18n/init.html -%}
-{%- assign _projects_url = t.nav[0].url | relative_url -%}
+{%- assign _projects_url = nav_projects.url | relative_url -%}
 <div class="stack-grid mono">
   {%- for cat in site.data.stack -%}
   <div class="stack-cat">

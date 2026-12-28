@@ -7,6 +7,8 @@ fr:
   home_url: /
   nav:
     - { key: projects, label: Projets, url: /projets/ }
+    - { key: apps, label: Applications, url: /applications/ }
+    - { key: games, label: Jeux, url: /jeux/ }
     - { key: blog, label: Blog, url: /blog/ }
     - { key: logs, label: Logs, url: /logs/ }
     - { key: about, label: "À propos", url: /a-propos/ }
@@ -14,6 +16,7 @@ fr:
   skip: Aller au contenu
   back_to_top: Haut de page
   open_full: Ouvrir en plein écran
+  launch: { open: Ouvrir, play: Jouer, about: Le projet }
   cta_projects: Voir les projets
   cta_about: Qui suis-je
   featured: "À la une"
@@ -104,6 +107,8 @@ en:
   home_url: /en/
   nav:
     - { key: projects, label: Projects, url: /en/projects/ }
+    - { key: apps, label: Apps, url: /en/apps/ }
+    - { key: games, label: Games, url: /en/games/ }
     - { key: blog, label: Blog, url: /en/blog/ }
     - { key: logs, label: Logs, url: /en/logs/ }
     - { key: about, label: About, url: /en/about/ }
@@ -111,6 +116,7 @@ en:
   skip: Skip to content
   back_to_top: Back to top
   open_full: Open full screen
+  launch: { open: Open, play: Play, about: The project }
   cta_projects: See the projects
   cta_about: About me
   featured: Featured

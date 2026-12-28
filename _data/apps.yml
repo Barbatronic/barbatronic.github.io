@@ -1,0 +1,75 @@
+# Applications et jeux en ligne : pages /applications/ et /jeux/ (layout launcher).
+# Ordre du fichier = ordre d'affichage. Une entrée :
+#   kind     app | game
+#   name     nom affiché (chaîne, ou { fr, en } si le nom change selon la langue)
+#   url      adresse de l'application (ouverte par l'image et le bouton)
+#   image    capture au format paysage
+#   state    optionnel, { fr, en } : alpha, prototype...
+#   text     { fr, en } : ce que c'est, en une ou deux phrases
+#   specs    { fr, en } : listes courtes (appareils, joueurs, langue)
+#   project  optionnel : slug de la fiche dans _projects/
+#   repo     optionnel : code source
+
+- kind: app
+  name: VibeCAD
+  url: https://barbatronic.fr/VibeCAD/
+  image: /assets/img/projets/vibecad/2026-12-06-rendu-timeline-et-ensembles-imbriques/ensembles-imbriques.jpg
+  text:
+    fr: "CAO 3D paramétrique : esquisses cotées, assemblages, simulation, préparation pour l'impression 3D et la découpe laser. Export STEP et FreeCAD."
+    en: "Parametric 3D CAD: dimensioned sketches, assemblies, simulation, 3D printing and laser cutting preparation. STEP and FreeCAD export."
+  specs:
+    fr: ["Ordinateur, tablette", "En français"]
+    en: ["Computer, tablet", "In French"]
+  project: vibecad
+  repo: https://github.com/Barbatronic/VibeCAD
+
+- kind: app
+  name: Enseigne3D
+  url: https://barbatronic.fr/enseigne3d/
+  image: /assets/img/projets/enseigne3d/cover.jpg
+  text:
+    fr: "Un texte, une police, et l'enseigne sort en blocs multicolores à imprimer en 3D et à visser. Export STL et 3MF."
+    en: "Type a text, pick a font, and get a sign split into multicolor blocks to 3D print and screw together. STL and 3MF export."
+  specs:
+    fr: ["Ordinateur", "En français"]
+    en: ["Computer", "In French"]
+  project: enseigne3d
+  repo: https://github.com/Barbatronic/enseigne3d
+
+- kind: app
+  name: DocMate
+  url: https://barbatronic.fr/DocMate/
+  image: /assets/img/apps/docmate.jpg
+  text:
+    fr: "Photos, clips et narration pendant le travail à l'atelier, puis votre outil d'IA rédige la documentation en Markdown."
+    en: "Capture photos, clips and narration while you work, then your AI tool writes the documentation in Markdown."
+  specs:
+    fr: ["Ordinateur, webcam, téléphone", "Français, anglais"]
+    en: ["Computer, webcam, phone", "French, English"]
+  repo: https://github.com/Barbatronic/DocMate
+
+- kind: game
+  name: Vert-de-gris
+  url: https://barbatronic.fr/vert-de-gris/
+  image: /assets/img/apps/vert-de-gris.jpg
+  state: { fr: Alpha, en: Alpha }
+  text:
+    fr: "Une terre stérile, un géant endormi, une seule fleur. On sème, on observe, et le vert regagne peu à peu les machines oubliées."
+    en: "A barren land, a sleeping giant, a single flower. Sow, watch, and let the green slowly reclaim the forgotten machines."
+  specs:
+    fr: ["Clavier et souris, manette, téléphone", "En français"]
+    en: ["Keyboard and mouse, gamepad, phone", "In French"]
+  repo: https://github.com/Barbatronic/vert-de-gris
+
+- kind: game
+  name: Paper Fighter
+  url: https://barbatronic.fr/paper-fighter/
+  image: /assets/img/apps/paper-fighter.jpg
+  state: { fr: Prototype, en: Prototype }
+  text:
+    fr: "Dessinez un combattant, son arme et son sort sur une feuille de cahier, puis envoyez-le se battre."
+    en: "Draw a fighter, a weapon and a spell on notebook paper, then send them into battle."
+  specs:
+    fr: ["Contre un robot, à deux sur le même clavier ou en ligne", "En français"]
+    en: ["Against a bot, two on one keyboard, or online", "In French"]
+  repo: https://github.com/Barbatronic/paper-fighter

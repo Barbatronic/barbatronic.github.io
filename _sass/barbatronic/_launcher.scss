@@ -1,0 +1,19 @@
+// Pages Applications et Jeux (layout launcher) : une carte large par application.
+// Deux colonnes à partir de 1216px : en dessous, l'image serait trop rognée.
+.launch-intro { margin: 0; font-size: 19px; line-height: 1.45; max-width: 460px; }
+.launch-list { display: flex; flex-direction: column; gap: calc(var(--gap) * 1.5); padding-top: 40px; }
+.launch-card { border: var(--rule); background: var(--paper); display: flex; flex-direction: column;
+  @media screen and (min-width: 1216px) { flex-direction: row; } }
+.launch-media { display: block; overflow: hidden; border-bottom: var(--rule); aspect-ratio: 16 / 9;
+  img { width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block; }
+  &:hover + .launch-body .launch-btn { background: var(--paper); color: var(--ink); }
+  @media screen and (min-width: 1216px) { width: 58%; flex-shrink: 0; border-bottom: 0; border-right: var(--rule); } }
+.launch-body { flex: 1; min-width: 0; padding: 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px;
+  @media screen and (min-width: 1216px) { padding: 32px; } }
+.launch-title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(40px, 4.6vw, 68px); line-height: 0.92; text-transform: uppercase; }
+.launch-state { font-size: 12px; font-weight: 700; border: var(--rule); padding: 3px 9px; }
+.launch-text { margin: 0; font-size: 18px; line-height: 1.5; }
+.launch-specs { list-style: none; margin: 0; padding: 0; font-size: 13px; line-height: 1.7; color: var(--muted); }
+.launch-actions { width: 100%; margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.launch-btn { font-size: 17px; padding: 16px 28px; }
+@media screen and (max-width: 768px) { .launch-btn { width: 100%; } }

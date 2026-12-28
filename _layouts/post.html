@@ -14,7 +14,7 @@ layout: default
   {%- assign project = site[_pc] | where: "slug", page.project | first -%}
   {%- unless project -%}{%- assign project = site.projects | where: "slug", page.project | first -%}{%- endunless -%}
 {%- endif -%}
-{%- assign blog_url = t.nav[1].url -%}
+{%- assign blog_url = nav_blog.url -%}
 
 <section class="page-head">
   <p class="mono"><a href="{{ blog_url | relative_url }}">BLOG</a> / {{ page.date | date: "%d/%m/%Y" }} / {{ minutes }} {{ t.reading_time | upcase }}</p>

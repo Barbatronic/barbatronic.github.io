@@ -15,8 +15,8 @@ layout: default
   <div class="hero-main">
     <h1 class="display">{% for line in page.hero_lines %}{{ line }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</h1>
     <div class="hero-actions">
-      <a class="btn is-dark" href="{{ t.nav[0].url | relative_url }}">{{ t.cta_projects | upcase }} &rarr;</a>
-      <a class="btn" href="{{ t.nav[3].url | relative_url }}">{{ t.cta_about | upcase }}</a>
+      <a class="btn is-dark" href="{{ nav_projects.url | relative_url }}">{{ t.cta_projects | upcase }} &rarr;</a>
+      <a class="btn" href="{{ nav_about.url | relative_url }}">{{ t.cta_about | upcase }}</a>
       <p class="hero-intro">{{ page.intro }}</p>
     </div>
   </div>
@@ -31,7 +31,7 @@ layout: default
 {%- include i18n/items.html type="posts" -%}
 {%- assign latest = items | sort: "date" | reverse -%}
 {%- if latest.size > 0 -%}
-{%- assign blog_url = t.nav[1].url -%}
+{%- assign blog_url = nav_blog.url -%}
 <section class="block">
   {%- capture _all_posts_label %}{{ t.all_posts }} ({{ items | size }}){% endcapture -%}
   {%- include section-title.html num="01" title=t.latest_posts link_url=blog_url link_label=_all_posts_label -%}
@@ -41,7 +41,7 @@ layout: default
 </section>
 {%- endif -%}
 
-{%- assign projects_url = t.nav[0].url -%}
+{%- assign projects_url = nav_projects.url -%}
 {%- include i18n/items.html type="projects" -%}
 {%- assign all_projects = items | where_exp: "p", "p.status != 'archive'" | where_exp: "p", "p.status != 'abandonne'" -%}
 {%- assign featured = items | where: "featured", true | sort: "featured_order" -%}

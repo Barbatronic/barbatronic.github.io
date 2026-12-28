@@ -1,0 +1,32 @@
+{%- comment -%}
+  Carte d'une application ou d'un jeu : image, phrase, bouton d'accès.
+  Paramètre : a (entrée de _data/apps.yml). Nécessite i18n/init.html.
+  Le lien de l'image double celui du bouton : masqué au clavier et aux lecteurs d'écran.
+{%- endcomment -%}
+{%- assign a = include.a -%}
+{%- assign _name = a.name[lang] | default: a.name -%}
+{%- if a.kind == "game" -%}{%- assign _cta = t.launch.play -%}{%- else -%}{%- assign _cta = t.launch.open -%}{%- endif -%}
+{%- assign _project = nil -%}
+{%- if a.project -%}
+  {%- assign _project = site.projects | where: "slug", a.project | first -%}
+  {%- include i18n/localize.html item=_project -%}
+  {%- assign _project = localized -%}
+{%- endif -%}
+<article class="launch-card">
+  <a class="launch-media" href="{{ a.url }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ a.image | relative_url }}" alt=""{% unless forloop.first %} loading="lazy"{% endunless %}>
+  </a>
+  <div class="launch-body">
+    <h2 class="launch-title">{{ _name }}</h2>
+    {%- if a.state %}<span class="launch-state mono">{{ a.state[lang] | upcase }}</span>{% endif %}
+    <p class="launch-text">{{ a.text[lang] }}</p>
+    <ul class="launch-specs mono">
+      {%- for s in a.specs[lang] -%}<li>{{ s }}</li>{%- endfor -%}
+    </ul>
+    <div class="launch-actions">
+      <a class="btn is-dark launch-btn" href="{{ a.url }}" aria-label="{{ _cta }} : {{ _name }}">{{ _cta | upcase }} &rarr;</a>
+      {%- if _project %}<a class="link-arrow mono" href="{{ _project.url | relative_url }}">{{ t.launch.about | upcase }}</a>{% endif %}
+      {%- if a.repo %}<a class="link-arrow mono" href="{{ a.repo }}">{{ t.code | upcase }}</a>{% endif %}
+    </div>
+  </div>
+</article>
