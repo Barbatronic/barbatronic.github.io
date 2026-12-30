@@ -73,3 +73,16 @@
     fr: ["Contre un robot, à deux sur le même clavier ou en ligne", "En français"]
     en: ["Against a bot, two on one keyboard, or online", "In French"]
   repo: https://github.com/Barbatronic/paper-fighter
+
+- kind: game
+  name: Demain fut hier
+  url: https://barbatronic.fr/demain-fut-hier/
+  image: /assets/img/apps/demain-fut-hier.jpg
+  state: { fr: Prototype, en: Prototype }
+  text:
+    fr: "Une ville sur une île volante, en 2100. Retournez dans son passé, changez un événement, et toute la suite de son histoire change avec lui."
+    en: "A city on a flying island, in the year 2100. Go back into its past, change one event, and the rest of its history changes with it."
+  specs:
+    fr: ["Ordinateur, téléphone", "En français"]
+    en: ["Computer, phone", "In French"]
+  repo: https://github.com/Barbatronic/demain-fut-hier
